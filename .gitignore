@@ -1,0 +1,8 @@
+.terraform/
+*.tfstate*
+tfplan
+backend.hcl
+terraform.tfvars
+embeddings_cache.jsonl
+.venv/
+__pycache__/

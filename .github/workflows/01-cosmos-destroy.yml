@@ -1,0 +1,49 @@
+name: "01 Cosmos vector search: destroy"
+
+# Manual only. You confirm by typing the Cosmos DB account name.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type the Cosmos DB account name to destroy it"
+        required: true
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: terraform-01-cosmos
+  cancel-in-progress: false
+
+env:
+  ARM_USE_OIDC: true
+  ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  TF_VAR_resource_group_name: ${{ vars.RESOURCE_GROUP_NAME }}
+  TF_VAR_location: ${{ vars.LOCATION }}
+  TF_VAR_account_name: ${{ vars.COSMOS_ACCOUNT_NAME }}
+  TF_VAR_my_object_id: ${{ vars.MY_OBJECT_ID }}
+  TF_IN_AUTOMATION: true
+
+jobs:
+  destroy:
+    if: github.event.inputs.confirm == vars.COSMOS_ACCOUNT_NAME
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 01-cosmos-vector-cicd/infra
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+      - name: terraform init
+        run: >
+          terraform init -input=false
+          -backend-config="resource_group_name=${{ vars.TFSTATE_RESOURCE_GROUP }}"
+          -backend-config="storage_account_name=${{ vars.TFSTATE_STORAGE_ACCOUNT }}"
+          -backend-config="container_name=tfstate"
+          -backend-config="key=cosmos-vector-demo.tfstate"
+          -backend-config="use_oidc=true"
+          -backend-config="use_azuread_auth=true"
+      - run: terraform destroy -input=false -auto-approve

@@ -1,0 +1,7 @@
+# For running Terraform locally: copy to backend.hcl (git-ignored). The pipeline passes these as -backend-config flags.
+resource_group_name  = "rg-tfstate"
+storage_account_name = "sttfstateCHANGEME"
+container_name       = "tfstate"
+key                  = "cosmos-vector-demo.tfstate"
+use_oidc             = true
+use_azuread_auth     = true
