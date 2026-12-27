@@ -9,7 +9,7 @@ run when that folder changes.
 
 | # | Video | Folder | What it covers |
 |---|---|---|---|
-| 01 |  | [One Setting Cut My Vector Query Cost 20x](https://youtu.be/E2MkFgrCHPM) | Vector search in Azure Cosmos DB for NoSQL, deployed with Terraform and GitHub Actions, measuring the cost of a vector index |
+| 01 | [One Setting Cut My Vector Query Cost 20x](https://youtu.be/E2MkFgrCHPM) | [01-cosmos-vector-cicd](01-cosmos-vector-cicd/) | Vector search in Azure Cosmos DB for NoSQL, deployed with Terraform and GitHub Actions, measuring the cost of a vector index |
 
 > These are learning demos, not production guidance. They use made-up data and are
 > meant for a subscription you use for experiments.
