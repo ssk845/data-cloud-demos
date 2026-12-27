@@ -128,6 +128,3 @@ resource "azurerm_cognitive_deployment" "embedding" {
 # Your user's "Cognitive Services OpenAI User" role comes from bootstrap.sh, not
 # from here. The pipeline only has Contributor, which can't assign roles, so it
 # can't give itself or anyone else more access.
-# cosmos containers for the demo
-# cosmos containers for the demo
-# cosmos containers for the demo
