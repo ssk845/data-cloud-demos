@@ -1,5 +1,7 @@
 # 01: Vector search in Azure Cosmos DB, deployed with a pipeline
 
+▶ **Watch the video:** [One Setting Cut My Vector Query Cost 20x](https://youtu.be/E2MkFgrCHPM)
+
 The code from the Data Cloud video on vector search in Azure Cosmos DB for NoSQL.
 All paths below are relative to this folder, and all commands run from the repo root
 unless they say otherwise.
